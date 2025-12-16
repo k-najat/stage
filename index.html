@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stages Maroc — Recherche de stages partout au Maroc</title>
+    <meta name="description" content="Site statique pour trouver des offres de stage au Maroc par ville et domaine. Filtrage simple, rapide et sans base de données." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1 class="site-title">Stages Maroc</h1>
+        <p class="site-subtitle">Trouvez un stage partout au Maroc — filtrez par ville et domaine</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="filters" aria-label="Filtres de recherche">
+        <div class="filter-group">
+          <label for="citySelect">Ville</label>
+          <select id="citySelect" name="ville" aria-label="Sélectionner la ville"></select>
+        </div>
+        <div class="filter-group">
+          <label for="domainSelect">Domaine</label>
+          <select id="domainSelect" name="domaine" aria-label="Sélectionner le domaine"></select>
+        </div>
+      </section>
+
+      <section class="results" aria-label="Offres de stages">
+        <div class="results-header">
+          <h2>Offres disponibles</h2>
+          <p id="resultsCount" class="results-count" aria-live="polite">0 offre</p>
+        </div>
+        <ul id="offersList" class="offers-list" aria-live="polite"></ul>
+        <div id="noResults" class="no-results" hidden>Aucune offre ne correspond à votre recherche pour le moment.</div>
+      </section>
+    </main>
+
+    <!-- Modal de candidature -->
+    <div id="applyModal" class="modal" hidden aria-hidden="true">
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <h3 id="modalTitle">Postuler</h3>
+        <form id="applyForm">
+          <input type="hidden" id="offerId" name="offerId" />
+          <div class="form-row">
+            <label for="nom">Nom complet</label>
+            <input type="text" id="nom" name="nom" placeholder="Votre nom" required />
+          </div>
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="votre@email.ma" required />
+          </div>
+          <div class="form-row">
+            <label for="telephone">Téléphone</label>
+            <input type="tel" id="telephone" name="telephone" placeholder="06XXXXXXXX" />
+          </div>
+          <div class="form-row grid-2">
+            <div>
+              <label for="villeForm">Ville</label>
+              <input type="text" id="villeForm" name="ville" placeholder="Ville" />
+            </div>
+            <div>
+              <label for="domaineForm">Domaine</label>
+              <input type="text" id="domaineForm" name="domaine" placeholder="Domaine" />
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Présentez brièvement votre profil"></textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary">Envoyer la candidature</button>
+            <button type="button" id="closeModalBtn" class="btn btn-outline">Annuler</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Site statique — mises à jour manuelles des offres dans le code. © Stages Maroc</p>
+      </div>
+    </footer>
+
+    <script src="offers.js"></script>
+    <script src="script.js"></script>
+  </body>
+  </html>
